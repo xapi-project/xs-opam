@@ -41,12 +41,14 @@ xapi-expiry-alerts        $XAPI/xen-api
 xapi-datamodel            $XAPI/xen-api
 xapi-forkexecd            $XAPI/xen-api
 xapi-idl                  $XAPI/xen-api
+xapi-inventory            $XAPI/xen-api
 xapi-log                  $XAPI/xen-api
 xapi-nbd                  $XAPI/xen-api
 xapi-open-uri             $XAPI/xen-api
 xapi-plugin               $XAPI/ocaml-xapi-plugin
 xapi-rate-limit           $XAPI/xen-api
 xapi-sdk                  $XAPI/xen-api
+xapi-rrd                  $XAPI/xen-api
 xapi-schema               $XAPI/xen-api
 xapi-stdext-encodings     $XAPI/xen-api
 xapi-stdext-pervasives    $XAPI/xen-api
