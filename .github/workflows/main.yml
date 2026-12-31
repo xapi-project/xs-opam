@@ -4,7 +4,8 @@ on:
   push:
   pull_request:
   schedule:
-    # run daily, for initializing the cache if not generated yet.
+    # run daily, for initializing the cache if not generated yet, and for
+    # testing with the master branch of xen-api
     - cron: '41 3 * * *'
 
 jobs:
@@ -50,6 +51,19 @@ jobs:
           sudo chown "$(id -u):$(id -g)" "${TMPDIR}" "${XDG_CACHE_HOME}"
           echo "TMPDIR=${TMPDIR}" >>"$GITHUB_ENV"
           echo "XDG_CACHE_HOME=${XDG_CACHE_HOME}" >>"$GITHUB_ENV"
+
+      # opam only sees committed files, since the repository is registered with
+      # a git+file URL: commit the packages, in this checkout only
+      - name: Add the packages of xen-api
+        run: |
+          tools/fetch-xen-api-packages.sh "$XEN_API_VERSION"
+          git add packages
+          git -c user.name=CI -c user.email=ci@localhost commit --quiet --message "Packages of xen-api"
+        env:
+          # Pull requests and pushes use the version in tools/xen-api-version.
+          # The daily run uses the master branch, to find out early about
+          # changes in xen-api that need a change here
+          XEN_API_VERSION: ${{ github.event_name == 'schedule' && 'master' || '' }}
 
       - name: Use ocaml
         uses: ocaml/setup-ocaml@v3
