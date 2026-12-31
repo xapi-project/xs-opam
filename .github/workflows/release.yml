@@ -14,6 +14,14 @@ jobs:
       with:
         fetch-depth: 0
 
+    # opam only sees committed files, since the repository is registered with
+    # a git+file URL: commit the packages, in this checkout only
+    - name: Add the packages of xen-api
+      run: |
+        tools/fetch-xen-api-packages.sh
+        git add packages
+        git -c user.name=CI -c user.email=ci@localhost commit --quiet --message "Packages of xen-api"
+
     - name: Install opam
       uses: ocaml/setup-ocaml@v3
       with:
@@ -28,7 +36,8 @@ jobs:
       run: ./tools/print-licenses.sh > licenses.txt
 
     - name: Archive upstream libraries
-      run: make archive
+      # Give the version, git describe would take the commit above into account
+      run: make archive VERSION="$GITHUB_REF_NAME"
 
     - name: Create Release ${{ github.ref_name }}
       run: |

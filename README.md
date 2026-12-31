@@ -26,10 +26,10 @@ opam repo add xs-opam https://github.com/xapi-project/xs-opam.git
 
 ### Installing packages
 
-To install all dependencies of xapi, use the xs-toolstack metapackage:
+To install all dependencies of xapi, run this command in a clone of [xen-api](https://github.com/xapi-project/xen-api):
 
 ```bash
-opam install -t xs-toolstack
+opam install --deps-only --with-test .
 ```
 
 Additionally, there are developer tools, like utop, merlin or the lsp server:
@@ -110,8 +110,14 @@ The exception to this rule is to allow the project to work for different version
 
 ### Setting up a working environment to develop on xs-opam
 
-Clone this repository, then use the file location to use it as the repository for a new switch, and install all the packages, like so:
+The packages of xen-api are not in this repository: `tools/fetch-xen-api-packages.sh` adds them, in the version given by `tools/xen-api-version`.
+Opam only sees committed files, so they need to be committed in a local branch, which is not meant to be pushed.
+
+Clone this repository, add the packages of xen-api, then use the file location to use it as the repository for a new switch, and install all the packages, like so:
 ```bash
+git switch -c local-packages
+tools/fetch-xen-api-packages.sh
+git add packages && git commit -m "Packages of xen-api"
 opam switch create 9.0-xcp --repos=xs-opam-local=git+file://${PWD} ocaml.4.14.2
 opam install xs-toolstack dev-tools -y
 ```

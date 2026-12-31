@@ -13,6 +13,8 @@ all:
 archive: $(NAME).tar.gz
 
 $(NAME).tar.gz:
+	# The packages of xen-api determine which libraries are kept
+	tools/fetch-xen-api-packages.sh
 	# Remove unneeded packages (like dev tools), and retain special packages
 	# the base packages are a postinstall dependency of the compilers, and need
 	# to be explicitly included
